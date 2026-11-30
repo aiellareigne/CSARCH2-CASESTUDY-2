@@ -1,10 +1,4 @@
-const MEMORY_BLOCKS = 1024;
-
-function checkSize(name, value, minimum) {
-  if (!Number.isSafeInteger(value) || value < minimum || 2 ** Math.floor(Math.log2(value)) !== value) {
-    throw new RangeError(`${name} must be a power of two of at least ${minimum}`);
-  }
-}
+import { decodeWordAddress, validateBlockAccess, validateGeometry } from "./cache-geometry.mjs";
 
 export class DirectMappedCache {
   #lines = new Map();
@@ -13,25 +7,18 @@ export class DirectMappedCache {
   #step = 0;
 
   constructor({ cacheBlocks, blockSize }) {
-    checkSize("cacheBlocks", cacheBlocks, 4);
-    checkSize("blockSize", blockSize, 2);
-    if (cacheBlocks >= 2 ** 32) throw new RangeError("Cache exceeds snapshot array capacity");
+    validateGeometry(cacheBlocks, blockSize);
     this.#cacheBlocks = cacheBlocks;
     this.#blockSize = blockSize;
   }
 
   accessWord(address) {
-    if (!Number.isSafeInteger(address) || address < 0) throw new RangeError("Invalid word address");
-    return this.accessBlock(Math.floor(address / this.#blockSize), address % this.#blockSize);
+    const { block, offset } = decodeWordAddress(address, this.#blockSize);
+    return this.accessBlock(block, offset);
   }
 
   accessBlock(block, offset = 0) {
-    if (!Number.isInteger(block) || block < 0 || block >= MEMORY_BLOCKS) {
-      throw new RangeError("Memory block must be an integer from 0 to 1023");
-    }
-    if (!Number.isInteger(offset) || offset < 0 || offset >= this.#blockSize) {
-      throw new RangeError("Word offset is outside the block");
-    }
+    validateBlockAccess(block, offset, this.#blockSize);
 
     const index = block % this.#cacheBlocks;
     const tag = Math.floor(block / this.#cacheBlocks);

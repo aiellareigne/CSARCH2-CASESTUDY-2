@@ -1,4 +1,4 @@
-const MEMORY_BLOCKS = 1024;
+export const MEMORY_BLOCKS = 1024;
 
 function checkSize(name, value, minimum) {
   if (!Number.isSafeInteger(value) || value < minimum || 2 ** Math.floor(Math.log2(value)) !== value) {

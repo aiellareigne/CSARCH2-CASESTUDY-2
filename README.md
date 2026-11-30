@@ -1,5 +1,6 @@
 # CSARCH2-Title
 **Project: Direct Mapped vs. Fully Associative + MRU Cache Memory Simulator**
+
 **Section** S01
 **Members:** 
 * Custodio, Justin Miguel

@@ -1,4 +1,4 @@
-# CSARCH2-Title
+# CacheLab - CSARCH Case Study #2
 **Project: Direct Mapped vs. Fully Associative + MRU Cache Memory Simulator**
 
 **Section** S05

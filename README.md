@@ -64,18 +64,6 @@ When viewed on narrower screens below 860px, the side by side panels for Configu
 - **Random Sequence:** Because 64 blocks are picked randomly out of 1,024 possible blocks, very few blocks repeat, resulting in mostly cold misses for both configurations.
 - **Load-Through vs. Non-Load-Through:** Both policies produce the exact same hit and miss counts, but **Load-Through** lowers the miss penalty from `162 ns` down to `11 ns` (at 16 words per block), drastically cutting average CPU wait times across every workload.
 
-## Lessons Learned
-
-- **Why Cache Mapping Matters:** Building the simulator helped us see the trade-off between **Direct Mapping** and **Full Associative Mapping**. Direct mapping is simple because every block has one fixed slot (`block mod N`), but it causes frequent conflict misses when different blocks map to the same line. Full associative mapping avoids those conflicts by letting blocks go into any available slot.
-- **When MRU Actually Works Well:** At first, evicting the **Most Recently Used (MRU)** block seemed backward compared to LRU. However, testing the **Sequential** and **Mid-Repeat** sequences showed us that when a loop accesses slightly more blocks than the cache can hold, MRU keeps the earlier blocks in the cache instead of wiping everything out—giving a much higher hit rate than Direct Mapping.
-- **How Load-Through Speeds Up Misses:** Even though **Load-Through** and **Non-Load-Through** result in the exact same hits and misses, forwarding the needed word straight to the CPU during a miss cuts down the miss penalty (`M`) and lowers the overall average access time (`Tavg`).
-- **Connecting Theory to Code:** Translating Sensei Uy's trace tables and formulas into working JavaScript modules—and checking our engine against the lecture examples—made concepts like valid bits, tag matching, and miss penalties much easier to understand than doing them on paper alone.
-
-### References
-- NLec 24: Cache Memory** — Memory hierarchy, locality of reference, valid bits, read policies (load-through vs. non-load-through), and average memory access time (`Tavg`).
-- NLec 25: Cache Memory Mapping Function** — Direct mapping (`block mod N`) and full associative mapping bit partitions.
-- NLec 26: Cache Memory Replacement Algorithm** — Most Recently Used (MRU) eviction rules and worked comparison benchmarks.
-
 --------------------------------------------------
 ## Development Documentation
 --------------------------------------------------

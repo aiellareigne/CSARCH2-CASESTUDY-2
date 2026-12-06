@@ -14,6 +14,7 @@
 * ## The Tech Stack
 
 ## Website Deployment Link
+https://csarch2casestudy2.vercel.app/
 
 ## Concepts to be discussed
 

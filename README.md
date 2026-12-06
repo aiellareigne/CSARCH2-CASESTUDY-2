@@ -68,15 +68,29 @@ When viewed on narrower screens below 860px, the side by side panels for Configu
 ## Development Documentation
 --------------------------------------------------
 
-### System Architecture & Modules
-- **`src/cache-geometry.mjs`:** Validates power-of-two cache sizes ($\ge 4$) and block sizes ($\ge 2$), enforces the 1,024-block main memory limit, and handles word-to-block address calculations.
-- **`src/direct-mapped.mjs`:** Implements the Direct Mapped cache algorithm, modulo line indexing, tag matching, block replacement, and per-step state snapshots.
-- **`src/fully-associative.mjs`:** Implements the Fully Associative cache lookup, tracks the most recently accessed line index, handles MRU evictions, and generates step snapshots.
-- **`src/access-sequences.mjs`:** Generates the **Sequential** ($4N$ accesses), **Mid-Repeat** ($10N$ accesses across 6 forward and reverse segments), and **Random** (64 block accesses) test workloads.
-- **`src/simulation-engine.mjs`:** Runs both cache algorithms in lockstep on the shared sequence, applies the selected read policy timings, and computes all seven required statistics.
-- **`index.html`:** Provides the responsive web interface, input validation, playback controls, side-by-side cache tables, charts, and trace log viewer.
+### Choosing the Technology Stack
+After discussing different web technologies and deployment options, we selected the following:
+- **HTML5 & CSS3** for building a clean, responsive layout with custom dark-mode styling, animated cache line highlights, and mobile-friendly scrolling containers.
+- **Vanilla JavaScript (ES2022 Modules)** for implementing the core cache algorithms (`DirectMappedCache` and `FullyAssociativeCache`), sequence generators, and simulation engine with zero third-party dependencies.
+- **Node.js (`node:test`)** as our local testing environment to run automated unit and integration tests against lecture benchmarks before deploying.
+- **Vercel** for fast static hosting and instant live preview updates.
 
-### Running Tests
-To run the automated unit and integration tests using Node.js:
-```bash
-node --test tests/*.test.mjs
+### Structuring the Simulation & UI
+One of our main discussions centered on how the frontend should run and display both cache configurations.
+
+**Option 1:** Compute cache states directly inside the UI button handlers as the user clicks through steps.
+- **Pros**
+  - Fewer files to organize initially.
+  - Direct DOM updates on each click.
+- **Cons**
+  - Harder to support stepping backward (`Previous step`) or jumping straight to the `Final snapshot`.
+  - Risk of mixing cache math with UI display logic, making unit testing difficult.
+
+**Final Decision**
+We decoupled the simulation engine (`src/simulation-engine.mjs`) from the interface (`index.html`). The engine processes the shared memory sequence in lockstep and emits immutable step-by-step snapshots and trace logs, allowing the UI to smoothly play, pause, step forward/backward, or render the final snapshot without duplicating any cache logic.
+
+### AI Usage Declaration
+Artificial intelligence (AI) tools and large language models (LLMs) were used in the development of this project in the following ways:
+- Code debugging assistance and edge-case verification
+- UI layout refinement and text formatting
+- Documentation structuring and comparative analysis drafting

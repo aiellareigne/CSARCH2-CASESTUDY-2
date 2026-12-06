@@ -51,11 +51,11 @@ When viewed on narrower screens below 860px, the side by side panels for Configu
 
 ### Comparative Performance Analysis (Default Config: 16 Cache Blocks, 16 Words/Block, 1 ns Cache, 10 ns Memory)
 
-![Sequential Non-Load-Through](sequential-nlt.png)
-![Mid-Repeat Non-Load-Through](mid-repeat-nlt.png)
-![Random Non-Load-Through](random-nlt.png)
-![Sequential Load-Through](sequential-lt.png)
-![Invalid Input Handling](invalid-input.png)
+![Sequential Non-Load-Through](tests/screenshots/sequential-nlt.png)
+![Mid-Repeat Non-Load-Through](tests/screenshots/mid-repeat-nlt.png)
+![Random Non-Load-Through](tests/screenshots/random-nlt.png)
+![Sequential Load-Through](tests/screenshots/sequential-lt.png)
+![Invalid Input Handling](tests/screenshots/invalid-input.png)
 
 | Test Sequence | Direct Mapped Hit Rate | Fully Associative + MRU Hit Rate | Avg Access Time (Non-Load-Through) | Avg Access Time (Load-Through) |
 | :--- | :--- | :--- | :--- | :--- |

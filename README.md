@@ -10,7 +10,7 @@
 * Doctora, Justin
 
 * ## Project Overview
-This project explores how CPU cache memory speeds up data retrieval by placing a small, fast layer of SRAM between the processor and slower main memory. Using **CacheLab**, users can simulate and compare two different cache designs—**Direct Mapped** and **Fully Associative with Most Recently Used (MRU) replacement**—side by side on the exact same sequence of memory requests, making it easy to see how hits, misses, evictions, and read policies affect overall access times.
+This project explores how CPU cache memory speeds up data retrieval by placing a small, fast layer of SRAM between the processor and slower main memory. Using **CacheLab**, users can simulate and compare two different cache designs, **Direct Mapped** and **Fully Associative with Most Recently Used (MRU) replacement**, side by side on the exact same sequence of memory requests, making it easy to see how hits, misses, evictions, and read policies affect overall access times.
 
 * ## The Tech Stack
 - HTML5 & CSS3

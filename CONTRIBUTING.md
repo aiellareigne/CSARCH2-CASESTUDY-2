@@ -28,17 +28,24 @@ This document is a guide on how to set up the **CacheLab** repository, implement
 ## 2. Getting Started
 1. Fork or clone the repository. In the top-right corner of the GitHub page, click the **Fork** button if working on a personal copy, or clone the team repository directly.
 2. Clone the repository to your machine:
-*```bash
+```
+```bash
 git clone [https://github.com/your-username/CSARCH2-CASESTUDY2.git](https://github.com/your-username/CSARCH2-CASESTUDY2.git)
-cd CSARCH2-CASESTUDY2*
+cd CSARCH2-CASESTUDY2
+```
 3. Verify your Node.js installation (Node.js v18+ is required; no external npm install packages are needed):
-*node -v*
-4. Run the test suite to verify the baseline setup:
-*node --test tests/*.test.mjs*
+```
+node -v
+```
+5. Run the test suite to verify the baseline setup:
+```
+node --test tests/*.test.mjs
+```
 
 ---
 
 ## 3. Project Structure
+```
 ├── index.html
 ├── README.md
 ├── CONTRIBUTING.md
@@ -53,6 +60,7 @@ cd CSARCH2-CASESTUDY2*
     ├── direct-mapped.test.mjs
     ├── fully-associative.test.mjs
     └── simulation-engine.test.mjs
+```
 
 | Path | Description |
 |---|---|
